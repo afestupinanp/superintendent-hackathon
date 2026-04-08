@@ -1,6 +1,6 @@
 """Template tools for the LangChain agent."""
 from langchain_core.tools import tool
-from langchain_community.tools.tavily_search import TavilySearch
+from langchain_tavily import TavilySearch
 import logging
 import os
 from dotenv import load_dotenv
