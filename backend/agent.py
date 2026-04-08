@@ -35,7 +35,7 @@ def initialize_llm() -> OpenRouterLLM:
     """Initialize the OpenRouterLLM with Qwen model."""
     # API_KEY = getenv("OPENROUTER_API_KEY")
     llm = ChatOllama(
-        model="qwen3:4b",
+        model="gemma4:e2b",
         temperature=0.5,
         response_format=ChatResponse
     )
