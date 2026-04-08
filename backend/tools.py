@@ -1,14 +1,25 @@
 """Template tools for the LangChain agent."""
 from langchain_core.tools import tool
+from langchain_community.tools.tavily_search import TavilySearch
 import logging
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 logger = logging.getLogger(__name__)
+
+# Initialize Tavily Search
+tavily_search = TavilySearch(
+    max_results=3,
+    api_key=os.getenv("TAVILY_API_KEY")
+)
 
 
 @tool
 def web_search(query: str) -> str:
     """
-    Search the web for information. (Template tool - not yet connected to real search API)
+    Search the web for information using Tavily Search API.
     
     Args:
         query: The search query string
@@ -16,9 +27,14 @@ def web_search(query: str) -> str:
     Returns:
         Search results as a formatted string
     """
-    # TODO: Wire this to a real search API (e.g., Google Search, SerpAPI, etc.)
     logger.info(f"web_search called with query: {query}")
-    return f"Search results for '{query}': [Placeholder - real search API not yet implemented]"
+    try:
+        results = tavily_search.run(query)
+        logger.info(f"web_search results: {results}")
+        return results
+    except Exception as e:
+        logger.error(f"Error during web search: {e}")
+        return f"Error searching the web: {str(e)}"
 
 
 @tool

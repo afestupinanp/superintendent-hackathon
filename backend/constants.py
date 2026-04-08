@@ -29,5 +29,6 @@ Voice & Tone Guidelines for message:
 * Vocabulary: Limited to civic warnings, municipal directives, and automated PSA fragments.
 * Style: Bureaucratic, short, and fragmented. No long-form prose.
 * Casing: Use ALL CAPS for directives and alerts.
+* Whatever you don't know, fallback to web_search.
 
 """

@@ -43,7 +43,7 @@ const isDisabled = computed(() => !inputValue.value.trim());
     <textarea
       v-model="inputValue"
       @keydown="handleKeyDown"
-      :disabled="disabled"
+      :readonly="disabled"
       placeholder="Type your message... (Shift+Enter for newline, Enter to send)"
       class="flex-1 p-3 border border-[#5e7e4d] rounded font-inherit text-sm resize-vertical max-h-[100px] bg-gray-900 text-white placeholder-gray-500 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-[#5e7e4d] focus:ring-1 focus:ring-[#5e7e4d]"
     ></textarea>
