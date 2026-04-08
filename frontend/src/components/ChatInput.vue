@@ -39,18 +39,18 @@ const isDisabled = computed(() => !inputValue.value.trim());
 </script>
 
 <template>
-  <div class="flex gap-2 p-4 bg-white border-t border-gray-200">
+  <div class="flex gap-2 p-4 bg-[#242223] border-t-2 border-[#5e7e4d]">
     <textarea
       v-model="inputValue"
       @keydown="handleKeyDown"
       :disabled="disabled"
       placeholder="Type your message... (Shift+Enter for newline, Enter to send)"
-      class="flex-1 p-3 border border-gray-300 rounded font-inherit text-sm resize-vertical max-h-[100px] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-blue-500"
+      class="flex-1 p-3 border border-[#5e7e4d] rounded font-inherit text-sm resize-vertical max-h-[100px] bg-gray-900 text-white placeholder-gray-500 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-[#5e7e4d] focus:ring-1 focus:ring-[#5e7e4d]"
     ></textarea>
     <button
       @click="handleSend"
       :disabled="disabled || isDisabled"
-      class="px-6 py-3 bg-green-500 text-white rounded cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-medium"
+      class="px-6 py-3 bg-[#5e7e4d] text-white rounded cursor-pointer hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity text-sm font-medium"
     >
       Send
     </button>

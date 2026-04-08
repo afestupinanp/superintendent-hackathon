@@ -17,12 +17,12 @@ const handleReset = () => {
 </script>
 
 <template>
-  <div class="flex justify-between items-center p-4 bg-white border-b border-gray-200">
-    <h1 class="text-2xl text-gray-800 m-0">The Superintendent</h1>
+  <div class="flex justify-between items-center p-4 bg-[#242223] border-b-2 border-[#5e7e4d]">
+    <h1 class="text-2xl text-white m-0">The Superintendent</h1>
     <button
       @click="handleReset"
       :disabled="isLoading"
-      class="px-4 py-2 bg-red-500 text-white rounded cursor-pointer hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      class="px-4 py-2 bg-[#5e7e4d] text-white rounded cursor-pointer hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
     >
       New chat
     </button>

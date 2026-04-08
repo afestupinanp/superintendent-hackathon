@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import axios from 'axios';
 import ChatHeader from '../components/ChatHeader.vue';
 import ChatMessages from '../components/ChatMessages.vue';
@@ -20,7 +20,59 @@ const api = axios.create({
 // State
 const messages = ref<Message[]>([]);
 const isLoading = ref(false);
+const currentAnimationFrame = ref(0);
 let messageIdCounter = 0;
+let lastAnimationTime = 0;
+const ANIMATION_DELAY = 500; // milliseconds between image cycles
+
+// Preload images
+const reactionImages = ref<Record<string, string>>({});
+
+const preloadImages = async () => {
+  const imageNames = ['angry', 'happy', 'normal', 'processing_1', 'processing_2', 'sad'];
+  const loadPromises = imageNames.map(async (name) => {
+    try {
+      const imageModule = await import(`../assets/images/${name}.png`);
+      reactionImages.value[name] = imageModule.default;
+    } catch (error) {
+      console.error(`Failed to load image: ${name}`, error);
+    }
+  });
+  await Promise.all(loadPromises);
+};
+
+// Determine which reaction image to show
+const currentReactionImage = computed(() => {
+  if (isLoading.value) {
+    const processingCycle = currentAnimationFrame.value % 3;
+    if (processingCycle === 0) return reactionImages.value['processing_1'];
+    if (processingCycle === 1) return reactionImages.value['normal'];
+    if (processingCycle === 2) return reactionImages.value['processing_2'];
+  }
+
+  // Show emotion-based image from the last superintendent message
+  const lastSupMessage = [...messages.value].reverse().find(m => m.sender === 'superintendent');
+  const emotion = lastSupMessage?.emotion || 'normal';
+  return reactionImages.value[emotion];
+});
+
+// Animation loop for loading state with delay
+onMounted(async () => {
+  await preloadImages();
+
+  let animationId: number;
+  const animate = (timestamp: number) => {
+    if (isLoading.value) {
+      if (timestamp - lastAnimationTime >= ANIMATION_DELAY) {
+        currentAnimationFrame.value++;
+        lastAnimationTime = timestamp;
+      }
+    }
+    animationId = requestAnimationFrame(animate);
+  };
+  lastAnimationTime = performance.now();
+  animate(performance.now());
+});
 
 // Helper to get next message ID
 const getNextMessageId = () => {
@@ -91,14 +143,30 @@ const handleSendMessage = async (message: string) => {
 const handleResetChat = () => {
   messages.value = [];
   messageIdCounter = 0;
+  currentAnimationFrame.value = 0;
   playSound('bye_bye.ogg');
 };
 </script>
 
 <template>
-  <div class="flex flex-col h-screen bg-gray-100">
+  <div class="flex flex-col h-screen bg-[#242223]">
     <ChatHeader :is-loading="isLoading" @reset="handleResetChat" />
-    <ChatMessages :messages="messages" :is-loading="isLoading" />
+    
+    <!-- Reaction Image - Horizontally centered before chat, 1/3 of height -->
+    <div class="flex-shrink-0 flex items-center justify-center px-4 py-4">
+      <img 
+        v-if="currentReactionImage" 
+        :src="currentReactionImage" 
+        alt="reaction"
+        class="h-24 object-contain"
+      />
+    </div>
+    
+    <!-- Chat Messages - Reduced height to make room for reaction image -->
+    <div class="flex-1 overflow-y-auto">
+      <ChatMessages :messages="messages" :is-loading="isLoading" />
+    </div>
+    
     <ChatInput :disabled="isLoading" @send="handleSendMessage" />
   </div>
 </template>
