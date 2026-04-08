@@ -37,8 +37,8 @@ def initialize_llm() -> OpenRouterLLM:
     llm = ChatOllama(
         model="gemma4:e2b",
         temperature=0.5,
-        response_format=ChatResponse
     )
+    llm.with_structured_output(ChatResponse, method="json_mode")
     return llm
 
 
@@ -113,7 +113,7 @@ async def chat_with_agent(user_id: str, user_message: str) -> ChatResponse:
         # The structured output should return a ChatResponse object directly
         result = agent.invoke(
             {"input": user_message},
-            return_only_outputs=True
+            # return_only_outputs=True
         )
         
         # Extract the output from the agent result
