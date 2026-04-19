@@ -1,0 +1,3 @@
+[submodule "backend/openvoice"]
+	path = backend/openvoice
+	url = git@github.com:manzolo/myshell-openvoice-docker
