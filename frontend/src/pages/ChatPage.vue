@@ -10,6 +10,7 @@ interface Message {
   sender: 'user' | 'superintendent';
   text: string;
   emotion?: 'happy' | 'normal' | 'angry' | 'sad';
+  audio_url?: string;
 }
 
 // Create axios instance
@@ -123,6 +124,7 @@ const handleSendMessage = async (message: string) => {
       sender: 'superintendent',
       text: response.data.message,
       emotion: response.data.icon_type,
+      audio_url: response.data.audio_url,
     });
   } catch (error) {
     console.error('Error sending message:', error);

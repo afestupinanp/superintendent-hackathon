@@ -1,0 +1,3 @@
+[submodule "backend/chatterbox"]
+	path = backend/chatterbox
+	url = git@github.com:devnen/Chatterbox-TTS-Server

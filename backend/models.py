@@ -7,17 +7,21 @@ logger = logging.getLogger(__name__)
 
 
 class ChatResponse(BaseModel):
-    """Structured response from the AI assistant with emoji sentiment and message."""
+    """Structured response from the AI assistant with emoji sentiment, message, optional audio, and language code."""
     icon_type: Literal["happy", "normal", "angry", "sad"] = Field(
         ..., description="String representation of your sentiment: 'happy', 'normal', 'angry', 'sad'"
     )
     message: str = Field(..., description="The assistant's response message")
+    audio_url: Optional[str] = Field(None, description="Optional URL to the generated audio file")
+    language_code: str = Field("en", description="ISO 639-1 language code (e.g., 'en', 'es', 'fr')")
 
     class Config:
         json_schema_extra = {
             "example": {
                 "icon_type": "happy",
-                "message": "That's great! I can help you with that."
+                "message": "That's great! I can help you with that.",
+                "audio_url": "/audio/generated_audio_123.wav",
+                "language_code": "en"
             }
         }
 

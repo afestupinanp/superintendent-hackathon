@@ -4,9 +4,10 @@ from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from .models import ChatRequest, ChatResponse
-from .agent import chat_with_agent, list_active_sessions, clear_conversation_history
+from .agent import chat_with_agent, list_active_sessions, clear_conversation_history, AUDIO_OUTPUT_DIR
 
 # Load environment variables from .env file
 load_dotenv()
@@ -44,6 +45,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Mount the audio directory to serve generated audio files
+app.mount("/audio", StaticFiles(directory=AUDIO_OUTPUT_DIR), name="audio")
 
 
 @app.get("/health")
