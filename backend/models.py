@@ -30,6 +30,7 @@ class ChatRequest(BaseModel):
     """User message request to the chat endpoint."""
     message: str = Field(..., min_length=1, description="User's message")
     user_id: Optional[str] = Field(None, description="Optional user session ID")
+    generate_voice: bool = Field(True, description="Whether to generate voice response (default: True)")
 
     @field_validator("message")
     @classmethod

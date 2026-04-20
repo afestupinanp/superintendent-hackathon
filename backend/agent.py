@@ -174,7 +174,7 @@ def create_agent(user_id: str) -> AgentExecutor:
     return _agents[user_id]
 
 
-async def chat_with_agent(user_id: str, user_message: str) -> ChatResponse:
+async def chat_with_agent(user_id: str, user_message: str, should_generate_voice: bool = True) -> ChatResponse:
     """
     Send a message to the agent and get a structured response with generated voice.
     
@@ -222,19 +222,20 @@ async def chat_with_agent(user_id: str, user_message: str) -> ChatResponse:
             chat_response.language_code = _user_languages.get(user_id, "en")
         
         # Generate voice from the response message with the detected language
-        try:
-            audio_url = await asyncio.to_thread(
-                generate_voice,
-                chat_response.message,
-                None,  # sample_audio_path
-                chat_response.language_code
-            )
-            if audio_url:
-                chat_response.audio_url = audio_url
-                logger.info(f"Added audio URL to response: {audio_url}")
-        except Exception as voice_error:
-            logger.warning(f"Failed to generate voice: {voice_error}")
-            # Continue without audio, don't fail the entire request
+        if should_generate_voice:
+            try:
+                audio_url = await asyncio.to_thread(
+                    generate_voice,
+                    chat_response.message,
+                    None,  # sample_audio_path
+                    chat_response.language_code
+                )
+                if audio_url:
+                    chat_response.audio_url = audio_url
+                    logger.info(f"Added audio URL to response: {audio_url}")
+            except Exception as voice_error:
+                logger.warning(f"Failed to generate voice: {voice_error}")
+                # Continue without audio, don't fail the entire request
         
         return chat_response
         

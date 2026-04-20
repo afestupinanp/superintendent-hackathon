@@ -80,7 +80,7 @@ async def chat(request: ChatRequest) -> ChatResponse:
         logger.info(f"Received chat request from user {user_id}")
         
         # Call the agent with the user's message
-        response = await chat_with_agent(user_id, request.message)
+        response = await chat_with_agent(user_id, request.message, request.generate_voice)
         
         logger.info(f"Returning response: {response}")
         return response

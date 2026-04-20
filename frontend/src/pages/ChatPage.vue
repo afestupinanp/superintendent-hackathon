@@ -93,7 +93,7 @@ const playSound = (filename: string) => {
 };
 
 // Send message function
-const handleSendMessage = async (message: string) => {
+const handleSendMessage = async (message: string, generateVoice: boolean) => {
   // Play send sound immediately
   playSound('message_sent.ogg');
 
@@ -112,6 +112,7 @@ const handleSendMessage = async (message: string) => {
     // Send to backend
     const response = await api.post('/chat', {
       message: message,
+      generate_voice: generateVoice,
     });
 
     // Play incoming message sound
